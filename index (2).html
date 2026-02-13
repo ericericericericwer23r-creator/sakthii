@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakthi Special Edition 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(135deg, #fff5e6, #ffb347);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Kinder Joy Egg */
+.egg-container {
+    position: relative;
+    width: 220px;
+    height: 280px;
+    cursor: pointer;
+}
+
+.egg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #ff3c00 50%, white 50%);
+    border-radius: 50% 50% 45% 45%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-weight: bold;
+    color: white;
+    font-size: 1.2rem;
+    padding-bottom: 15px;
+    transition: 0.8s ease;
+}
+
+.open .egg {
+    transform: scale(0);
+}
+
+/* Main Card */
+.container {
+    display: none;
+    background: #fffaf0;
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(255, 140, 0, 0.3);
+    max-width: 90%;
+}
+
+h1 {
+    color: #ff6a00;
+    font-size: 1.8rem;
+}
+
+.warning {
+    color: red;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+img {
+    width: 250px;
+    max-width: 80vw;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.buttons {
+    position: relative;
+    height: 150px;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.2s ease;
+}
+
+#yesBtn {
+    background: #ff3c00;
+    color: white;
+    left: 30%;
+    transform: translateX(-50%);
+}
+
+#yesBtn:hover {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.noBtn {
+    background: white;
+    border: 2px solid #ff6a00;
+    color: #ff6a00;
+    left: 65%;
+    transform: translateX(-50%);
+}
+
+/* Final Screen */
+.final-screen {
+    display: none;
+    position: fixed;
+    background: linear-gradient(135deg, #ff3c00, #ffb347);
+    color: white;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.final-content {
+    max-width: 500px;
+}
+
+.final-content img {
+    width: 250px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.romantic-line {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+.destiny-line {
+    font-size: 1.1rem;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+.queen-line {
+    font-size: 1.3rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.kinder-line {
+    margin-top: 20px;
+    font-size: 1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- Kinder Joy Egg -->
+<div class="egg-container" id="eggContainer">
+    <div class="egg">Tap to Open 💛</div>
+</div>
+
+<!-- Question Card -->
+<div class="container" id="mainContent">
+    <div class="warning">
+        ⚠️ Warning: Clicking No may break boyfriend’s heart 💔
+    </div>
+
+    <h1>Sakthi… will you be my Valentine? 💌</h1>
+
+    <!-- Begging Cat -->
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+    <div class="buttons" id="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button class="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<!-- Final Screen -->
+<div class="final-screen" id="finalScreen">
+    <div class="final-content">
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Romantic Cat">
+        <h1>YAYYYY Sakthi 💞🐱</h1>
+
+        <p class="romantic-line">
+            I don’t want just Valentine’s Day.<br>
+            I want every day with you.
+        </p>
+
+        <p class="destiny-line">
+            This was never a question.<br>
+            It was destiny.
+        </p>
+
+        <p class="queen-line">
+            Thank you, my Queen 👑
+        </p>
+
+        <p class="kinder-line">
+            Now you owe me a Kinder Joy 🍫
+        </p>
+    </div>
+</div>
+
+<script>
+const eggContainer = document.getElementById("eggContainer");
+const mainContent = document.getElementById("mainContent");
+const yesBtn = document.getElementById("yesBtn");
+const buttonsDiv = document.getElementById("buttons");
+const finalScreen = document.getElementById("finalScreen");
+const bgMusic = document.getElementById("bgMusic");
+
+/* Open Egg + Start Music */
+eggContainer.addEventListener("click", () => {
+    bgMusic.volume = 0;
+    bgMusic.play();
+
+    let fade = setInterval(() => {
+        if (bgMusic.volume < 0.9) {
+            bgMusic.volume += 0.05;
+        } else {
+            clearInterval(fade);
+        }
+    }, 200);
+
+    eggContainer.classList.add("open");
+
+    setTimeout(() => {
+        eggContainer.style.display = "none";
+        mainContent.style.display = "block";
+    }, 800);
+});
+
+/* Multiply & Run No Buttons */
+function moveButton(e) {
+    const btn = e.target;
+    btn.style.left = Math.random() * 90 + "%";
+    btn.style.top = Math.random() * 120 + "px";
+    btn.style.position = "absolute";
+
+    const existing = document.querySelectorAll(".noBtn");
+    if (existing.length < 3) {
+        const newNo = document.createElement("button");
+        newNo.className = "noBtn";
+        newNo.innerText = "No 🙈";
+        newNo.style.left = Math.random() * 80 + "%";
+        newNo.style.top = Math.random() * 100 + "px";
+        newNo.style.position = "absolute";
+        newNo.addEventListener("mouseenter", moveButton);
+        newNo.addEventListener("touchstart", moveButton);
+        buttonsDiv.appendChild(newNo);
+    }
+}
+
+document.querySelector(".noBtn")
+.addEventListener("mouseenter", moveButton);
+
+document.querySelector(".noBtn")
+.addEventListener("touchstart", moveButton);
+
+/* Yes Button */
+yesBtn.addEventListener("click", () => {
+    mainContent.style.display = "none";
+    setTimeout(() => {
+        finalScreen.style.display = "flex";
+    }, 500);
+});
+</script>
+</body>
+</html>
